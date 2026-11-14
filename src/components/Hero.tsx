@@ -18,10 +18,10 @@ const Hero = () => {
           <span aria-hidden="true">👋</span>
           Developer &amp; designer
         </span>
-        <h1 className="text-[2.6rem] font-black leading-[1.04] tracking-[-0.035em] sm:text-[clamp(3rem,6.4vw,5.2rem)]">
+        <h1 className="text-[2.5rem] font-black leading-[1.05] tracking-[-0.04em] sm:text-[clamp(3rem,5.8vw,4.7rem)]">
           Hi, I’m Berhan.
           <br />
-          <span className="text-salmon">I make apps that feel good to use.</span>
+          <span className="text-salmon-deep">I make apps that feel good to use.</span>
         </h1>
         <p className="max-w-[36rem] text-lg font-semibold leading-relaxed text-copy sm:text-xl">
           Cozy, thoughtful iPhone apps, designed, built and polished by me. Here’s what’s on my
@@ -35,7 +35,7 @@ const Hero = () => {
             See my apps
           </a>
           <a
-            href="#contact"
+            href="mailto:berh3n@gmail.com"
             className="rounded-full bg-white px-7 py-4 text-center text-[1.05rem] font-black text-ink shadow-soft transition-transform hover:-translate-y-0.5"
           >
             Get in touch

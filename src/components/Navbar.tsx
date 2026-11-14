@@ -21,7 +21,7 @@ const Navbar = () => {
             </a>
           ))}
           <a
-            href="#contact"
+            href="mailto:berh3n@gmail.com"
             className="rounded-full border-2 border-salmon-soft bg-cream-soft px-5 py-2.5 text-ink transition-transform hover:-translate-y-0.5"
           >
             Say hi →

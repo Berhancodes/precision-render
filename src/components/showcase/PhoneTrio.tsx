@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 
 import gentlyResetHome from "@/assets/screens/gentlyreset-home.jpg";
-import leafnestWelcome from "@/assets/screens/leafnest-welcome.jpg";
+import outlastyWelcome from "@/assets/screens/outlasty-welcome.jpg";
 import nudgibooWelcome from "@/assets/screens/nudgiboo-welcome.jpg";
 
 import IPhone, { type PhoneFinish } from "./IPhone";
@@ -12,6 +12,8 @@ type Slot = {
   category: string;
   live: boolean;
   finish: PhoneFinish;
+  /** Soft colour glowing out from behind the phone, taken from the app's own palette. */
+  glow: string;
   screen: JSX.Element;
   /** The screenshot already shows its own status bar, so the frame skips drawing one. */
   hasStatusBar?: boolean;
@@ -28,6 +30,7 @@ const SLOTS: Slot[] = [
     category: "Couples",
     live: false,
     finish: "blush",
+    glow: "rgba(255, 138, 128, 0.55)",
     screen: (
       <img
         src={nudgibooWelcome}
@@ -46,6 +49,7 @@ const SLOTS: Slot[] = [
     category: "Wellness",
     live: true,
     finish: "desert",
+    glow: "rgba(230, 184, 74, 0.75)",
     screen: (
       <img
         src={gentlyResetHome}
@@ -59,14 +63,15 @@ const SLOTS: Slot[] = [
     captionWidth: "w-[33%]",
   },
   {
-    name: "LeafNest",
-    category: "Kids",
+    name: "Outlasty",
+    category: "Survival",
     live: false,
-    finish: "sky",
+    finish: "desert",
+    glow: "rgba(217, 88, 43, 0.42)",
     screen: (
       <img
-        src={leafnestWelcome}
-        alt="LeafNest welcome screen"
+        src={outlastyWelcome}
+        alt="Outlasty welcome screen"
         className="h-full w-full object-cover object-top"
       />
     ),
@@ -77,14 +82,9 @@ const SLOTS: Slot[] = [
   },
 ];
 
-/** Three iPhones: Nudgiboo, Gently Reset (center) and LeafNest. */
+/** Three iPhones: Nudgiboo, Gently Reset (center) and Outlasty. */
 const PhoneTrio = () => (
   <div id="apps" className="relative mx-auto w-full max-w-[940px] scroll-mt-24">
-    {/* Soft glow behind the phones */}
-    <span
-      aria-hidden="true"
-      className="absolute inset-x-[6%] bottom-[8%] top-[12%] rounded-[50%] bg-butter blur-3xl"
-    />
     <div className="relative flex items-start justify-center">
       {SLOTS.map((slot) => (
         <motion.div
@@ -94,9 +94,18 @@ const PhoneTrio = () => (
           transition={{ duration: 0.9, delay: slot.delay, ease: [0.22, 1, 0.36, 1] }}
           className={slot.className}
         >
-          <IPhone finish={slot.finish} statusBar={!slot.hasStatusBar}>
-            {slot.screen}
-          </IPhone>
+          <div className="relative">
+            <span
+              aria-hidden="true"
+              className="absolute -inset-[10%] rounded-[40%] blur-3xl"
+              style={{ background: slot.glow }}
+            />
+            <div className="relative">
+              <IPhone finish={slot.finish} statusBar={!slot.hasStatusBar}>
+                {slot.screen}
+              </IPhone>
+            </div>
+          </div>
         </motion.div>
       ))}
     </div>

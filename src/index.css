@@ -99,7 +99,11 @@
 
   body {
     @apply antialiased;
-    background-color: #FCF6ED;
+    /* Warm glows at the top fade into the flat cream page. */
+    background:
+      radial-gradient(60rem 36rem at 15% -8%, rgba(248, 185, 164, 0.32), transparent 70%),
+      radial-gradient(52rem 32rem at 90% 4%, rgba(247, 233, 176, 0.45), transparent 70%),
+      #FCF6ED;
     color: #2B2424;
     font-family: 'Nunito', ui-rounded, system-ui, sans-serif;
   }
